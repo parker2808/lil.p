@@ -417,7 +417,7 @@ Run these in order from the repo root. Every step is needed once per fresh clone
 4. **Build the shared contracts.** The API, the seed, and the web app import `packages/contracts/dist/`, which is not in git:
 
    ```bash
-   pnpm --filter @portfolio/contracts build
+   pnpm --filter "@portfolio/contracts..." build
    ```
 
 5. **Create the tables and the admin user.** `db:migrate` applies every migration, including `20261027150000_portfolio_content`, which loads the real portfolio content (the same data production has):
@@ -452,7 +452,7 @@ pnpm dev
 pnpm db:down      # when done; data stays in the `db-data` volume
 ```
 
-After `git pull`, run `pnpm install`, `pnpm --filter @portfolio/contracts build`, and `pnpm db:migrate` if dependencies, contracts, or migrations changed.
+After `git pull`, run `pnpm install`, `pnpm --filter "@portfolio/contracts..." build`, and `pnpm db:migrate` if dependencies, contracts, or migrations changed.
 
 ### Changing the database schema
 
@@ -537,7 +537,7 @@ Commit source, config, and migrations. Everything a tool can regenerate, and eve
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `.env`, `.env.*` (except `.env.example`)                                            | You, from `.env.example` (local) or the dashboards (production) |
 | `node_modules/`                                                                     | `pnpm install`                                                  |
-| `packages/contracts/dist/`, `apps/*/dist/`                                          | `pnpm --filter @portfolio/contracts build`, `pnpm build`        |
+| `packages/contracts/dist/`, `apps/*/dist/`                                          | `pnpm --filter "@portfolio/contracts..." build`, `pnpm build`   |
 | `apps/api/src/generated/` (Prisma client)                                           | `pnpm install` (postinstall) or `pnpm typecheck`                |
 | `apps/web/next-env.d.ts`, `.next/`                                                  | `pnpm dev`, `pnpm build`, or `pnpm typecheck` (`next typegen`)  |
 | `coverage/`, `test-results/`, `playwright-report/`, `storybook-static/`, `uploads/` | Test, Storybook, and runtime output                             |
