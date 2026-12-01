@@ -496,6 +496,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 9. Changelog
 
+- 2 Dec 2026: Align root README local-setup examples for building `@portfolio/contracts` with CI's `pnpm --filter "@portfolio/contracts..." build` form. Docs only; no runtime change.
+
 - 24 Nov 2026: Add Claude Code repository settings and setup documentation, and align AGENTS.md with Parker's 24/7 operating rule (merge/deploy time windows and quiet hours removed from the gate list). Docs/config only; no runtime change or deploy.
 
 - 2026-11-18: Document Parker’s task-scoped full decision authority in AGENTS.md and link it from the README; all existing gates remain mandatory. No runtime change.
