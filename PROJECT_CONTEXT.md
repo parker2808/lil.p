@@ -36,7 +36,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 5. Workflow
 
-- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [README setup](README.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
+- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [local development setup](docs/development.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
 - Branch off `main`, conventional commits, open a PR, monitor CI until all checks are green.
 - Stacked PRs are OK. **Never merge without Parker's explicit OK.**
 
@@ -48,7 +48,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
-- 4 Dec 2026 docs/agent-presentation-skills (in progress): shrink root README to a front door; move verbatim CMS/setup prose into `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; add `docs/README.md` index and repo-local `.claude/skills/*` rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
+- 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
 

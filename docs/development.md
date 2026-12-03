@@ -4,15 +4,15 @@
 
 There are three ways to run this repo. Each has its own setup — do not mix the steps.
 
-|                 | [Local development](./development.md#local-development)       | [Production-like (local)](./production.md#production-like-stack-on-your-machine) | [Production](./production.md#production)              |
-| --------------- | --------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------- |
-| Purpose         | Day-to-day coding                             | Test the Docker images before deploy                              | The live site                          |
-| Web             | `pnpm dev` → http://localhost:3000            | Docker + Caddy → http://localhost                                 | Vercel (`sin1`)                        |
-| API             | `pnpm dev` → http://127.0.0.1:4000            | Docker (behind Caddy)                                             | Render (Docker, `render.yaml`)         |
-| Database        | Docker MySQL 8.4 (`docker-compose.yml`)       | Docker MySQL 8.4 (`compose.prod.yml`)                             | TiDB Cloud Serverless                  |
-| Media           | In-memory fallback (Cloudinary keys optional) | Cloudinary                                                        | Cloudinary                             |
-| Config lives in | Root `.env` (from `.env.example`)             | Root `.env`                                                       | Vercel + Render dashboards only        |
-| Migrations      | `pnpm db:migrate` (creates + applies)         | Applied on API boot (`migrate deploy`)                            | Applied on API boot (`migrate deploy`) |
+|                 | [Local development](./development.md#local-development) | [Production-like (local)](./production.md#production-like-stack-on-your-machine) | [Production](./production.md#production) |
+| --------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| Purpose         | Day-to-day coding                                       | Test the Docker images before deploy                                             | The live site                            |
+| Web             | `pnpm dev` → http://localhost:3000                      | Docker + Caddy → http://localhost                                                | Vercel (`sin1`)                          |
+| API             | `pnpm dev` → http://127.0.0.1:4000                      | Docker (behind Caddy)                                                            | Render (Docker, `render.yaml`)           |
+| Database        | Docker MySQL 8.4 (`docker-compose.yml`)                 | Docker MySQL 8.4 (`compose.prod.yml`)                                            | TiDB Cloud Serverless                    |
+| Media           | In-memory fallback (Cloudinary keys optional)           | Cloudinary                                                                       | Cloudinary                               |
+| Config lives in | Root `.env` (from `.env.example`)                       | Root `.env`                                                                      | Vercel + Render dashboards only          |
+| Migrations      | `pnpm db:migrate` (creates + applies)                   | Applied on API boot (`migrate deploy`)                                           | Applied on API boot (`migrate deploy`)   |
 
 The root `.env` is for your machine only. Production secrets never go in `.env` or in git.
 
@@ -126,6 +126,7 @@ After `git pull`, run `pnpm install`, `pnpm --filter "@portfolio/contracts..." b
 - **Port 3306 already in use**: another MySQL is running on your machine. Stop it, or the container cannot bind.
 - **Cannot sign in to `/admin`**: set all three `ADMIN_*` keys and run `pnpm db:seed:admin`.
 - **`Cannot add or update a child row … project_domainId_fkey`** when loading content: demo and real content are mixed. Run `pnpm db:reset && pnpm db:seed:admin`.
+
 ## What is in git
 
 Commit source, config, and migrations. Everything a tool can regenerate, and every secret, is ignored (see `.gitignore`):
@@ -141,6 +142,12 @@ Commit source, config, and migrations. Everything a tool can regenerate, and eve
 | `.vercel/`, `.DS_Store`, `*.log`                                                    | Local tooling                                                   |
 
 When you add a new secret, add the key with a placeholder to `.env.example` and the real value to the dashboards.
+
+## Agent rules
+
+The task-scoped [full decision authority rule](../AGENTS.md#full-decision-authority) applies only when Parker assigns it and keeps all existing review, privacy, CI, and deployment gates in force.
+
+Claude Code starts with [CLAUDE.md](../CLAUDE.md); [setup details](./claude-setup.md) explain the repository permissions (feature-branch pushes allowed; `main`, force pushes and production deploys denied) and the local gate. Agent work runs 24/7 under the existing safeguards.
 
 ## Git hooks
 

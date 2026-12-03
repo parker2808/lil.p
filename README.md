@@ -8,13 +8,13 @@ The [Goal B independent admin pointer](./docs/plans/cms-admin-separation.md) tra
 
 ## Stack
 
-| Layer    | What runs                                                                                                                                 |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Monorepo | pnpm 10, Node 22, TypeScript 5.9, Zod 4 contracts in `packages/contracts`                                                                 |
-| Web      | Next.js 16 (App Router), React 19, next-intl (`/en`, `/vi`), TanStack Query 5, shadcn UI in `packages/ui`                                |
-| API      | NestJS 11, Prisma 7 with the MariaDB driver adapter, JWT in httpOnly cookies                                                              |
-| Database | MySQL 8.4 in Docker locally, TiDB Cloud Serverless in production                                                                          |
-| Hosting  | Vercel (web, `sin1`), Render (API), Cloudinary (media); free tiers                                                                        |
+| Layer    | What runs                                                                                                 |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| Monorepo | pnpm 10, Node 22, TypeScript 5.9, Zod 4 contracts in `packages/contracts`                                 |
+| Web      | Next.js 16 (App Router), React 19, next-intl (`/en`, `/vi`), TanStack Query 5, shadcn UI in `packages/ui` |
+| API      | NestJS 11, Prisma 7 with the MariaDB driver adapter, JWT in httpOnly cookies                              |
+| Database | MySQL 8.4 in Docker locally, TiDB Cloud Serverless in production                                          |
+| Hosting  | Vercel (web, `sin1`), Render (API), Cloudinary (media); free tiers                                        |
 
 See [docs/architecture.md](./docs/architecture.md) for caching, ISR, CSP, and hosting details.
 
@@ -74,18 +74,18 @@ Heavy gates on a shared machine: check load average and serialize E2E under the 
 
 ## Start here
 
-| Topic | Document |
-| --- | --- |
-| Local setup, env, database, hooks, troubleshooting | [docs/development.md](./docs/development.md) |
-| Deploy, production rules, production-like Docker stack | [docs/production.md](./docs/production.md) |
-| Stack, caching, public routes, brand assets | [docs/architecture.md](./docs/architecture.md) |
-| CMS integration gates and open evidence (verbose) | [docs/cms-gates.md](./docs/cms-gates.md) |
-| Agent rules and PR policy | [AGENTS.md](./AGENTS.md) |
-| Claude Code entry and permissions summary | [CLAUDE.md](./CLAUDE.md) |
-| Repo-local agent skills | [.claude/skills/](./.claude/skills/) |
-| Living project state | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) |
-| Lessons (append-only) | [docs/LESSONS.md](./docs/LESSONS.md) |
+| Topic                                                  | Document                                       |
+| ------------------------------------------------------ | ---------------------------------------------- |
+| Local setup, env, database, hooks, troubleshooting     | [docs/development.md](./docs/development.md)   |
+| Deploy, production rules, production-like Docker stack | [docs/production.md](./docs/production.md)     |
+| Stack, caching, public routes, brand assets            | [docs/architecture.md](./docs/architecture.md) |
+| CMS integration gates and open evidence (verbose)      | [docs/cms-gates.md](./docs/cms-gates.md)       |
+| Agent rules and PR policy                              | [AGENTS.md](./AGENTS.md)                       |
+| Claude Code entry and permissions summary              | [CLAUDE.md](./CLAUDE.md)                       |
+| Repo-local agent skills                                | [.claude/skills/](./.claude/skills/)           |
+| Living project state                                   | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)     |
+| Lessons (append-only)                                  | [docs/LESSONS.md](./docs/LESSONS.md)           |
 
 ## Agent rules
 
-Claude Code starts with [CLAUDE.md](./CLAUDE.md); canonical policy is [AGENTS.md](./AGENTS.md). The task-scoped [full decision authority](./AGENTS.md#full-decision-authority) applies only when Parker assigns it and keeps all existing review, privacy, CI, and deployment gates in force.
+See [docs/development.md § Agent rules](./docs/development.md#agent-rules), [AGENTS.md](./AGENTS.md), and [CLAUDE.md](./CLAUDE.md).
