@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 4 Dec 2026 docs/agent-presentation-skills (in progress): shrink root README to a front door; move verbatim CMS/setup prose into `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; add `docs/README.md` index and repo-local `.claude/skills/*` rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
+
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
 
 - 24 Nov 2026 pre-existing build advisory (not fixed here): `apps/web` pins Next.js 16.4.3 and `next build` alternates between failing with `SecurityFatalError` ("Your version of Next.js is affected by a known security vulnerability") and passing; an immediate retry of the same command passes. Reproduced on untouched `origin/main` `8e30d30a` (run 1 fail, run 2 pass) and on this branch (`pnpm check:all` runs 1 and 3 failed at build, runs 2 and 4 passed), so it is not caused by this branch. Needs a separate reviewed Next.js security upgrade PR; do not upgrade inside docs/config PRs. A bare `pnpm check:all` can therefore need one rerun of the build step.
@@ -495,6 +497,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 4 Dec 2026: Progressive-disclosure README (short front door + docs index), relocated verbatim setup/CMS prose under `docs/`, repo-local Claude skills under `.claude/skills/`, and AGENTS/CLAUDE pointers to the skills list. Docs only; no runtime change.
 
 - 2 Dec 2026: Align root README local-setup examples for building `@portfolio/contracts` with CI's `pnpm --filter "@portfolio/contracts..." build` form. Docs only; no runtime change.
 
