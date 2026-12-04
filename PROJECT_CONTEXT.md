@@ -36,7 +36,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 5. Workflow
 
-- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [README setup](README.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
+- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [local development setup](docs/development.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
 - Branch off `main`, conventional commits, open a PR, monitor CI until all checks are green.
 - Stacked PRs are OK. **Never merge without Parker's explicit OK.**
 
@@ -47,6 +47,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - Stay in scope; record anything out of scope in §7.
 
 ## 7. Open items
+
+- 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
 
@@ -495,6 +497,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 4 Dec 2026: Progressive-disclosure README (short front door + docs index), relocated verbatim setup/CMS prose under `docs/`, repo-local Claude skills under `.claude/skills/`, and AGENTS/CLAUDE pointers to the skills list. Docs only; no runtime change.
 
 - 2 Dec 2026: Align root README local-setup examples for building `@portfolio/contracts` with CI's `pnpm --filter "@portfolio/contracts..." build` form. Docs only; no runtime change.
 

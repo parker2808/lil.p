@@ -4,6 +4,8 @@ Read [AGENTS.md](AGENTS.md) first; it is canonical. Then read [AGENT_RULES.md](A
 
 Run `pnpm check:all` as the full local gate (add `--e2e` as CI does). Heavy gates on a shared Mac run one at a time under `lockf ~/.t3/locks/lilp-e2e.lock <command>` after checking `sysctl -n vm.loadavg`. Merge and deploy require the gates and approvals in COMMON_RULES §3 (linked from [AGENTS.md](AGENTS.md#full-decision-authority)). Work runs 24/7 under those safeguards; there are no time windows.
 
+Repo-local skills: see [.claude/skills/](.claude/skills/) and the index in [docs/README.md](docs/README.md).
+
 ## Claude Code permissions ([.claude/settings.json](.claude/settings.json))
 
 Details and rationale are in [docs/claude-setup.md](docs/claude-setup.md). In short:

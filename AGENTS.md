@@ -24,6 +24,10 @@ Every existing gate and ban remains mandatory: green CI, review with no P0–P2 
 - Local database is MySQL 8.4; production database is TiDB. Install with `pnpm install --frozen-lockfile`.
 - Content lives in the database and admin CMS; seeds are in `apps/api/prisma/seed/`, migrations in `apps/api/prisma/migrations/`, block definitions in `packages/contracts/src/blocks/definitions/`.
 
+## Skills
+
+Repo-local Claude skills live under `.claude/skills/<name>/SKILL.md` (instruction-only; they do not override rules here). Index: [docs/README.md](docs/README.md). Load a skill when its description matches the task; core hygiene skills such as `local-gate-first`, `secrets-hygiene`, and `db-migration-safety` are named in those files where relevant.
+
 ## Checks and PRs
 
 - Before a code PR, run `pnpm check:all` (format, lint, typecheck, test, content, deps, build; prints only failures). Add `--e2e` to also run API and web E2E as CI does.
