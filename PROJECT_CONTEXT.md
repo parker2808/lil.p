@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 4 Dec 2026 docs/agent-neutral-skills: canonical repo-local skills under `.agents/skills/`; `.claude/skills` symlink for Claude Code; `check-content` skips symlinks. README and docs index repointed. Docs only; no runtime, CI, or deploy change.
+
 - 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
