@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const PHONE = /(?:\+84[\s.-]?\d{8,13}|\b0\d{8,10}\b)/g;
@@ -15,6 +15,10 @@ const failures = [];
 
 for (const file of files) {
   if (SKIP_SCAN.test(file)) {
+    continue;
+  }
+  const stat = lstatSync(file);
+  if (!stat.isFile()) {
     continue;
   }
   const text = readFileSync(file, 'utf8');
