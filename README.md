@@ -82,7 +82,7 @@ Heavy gates on a shared machine: check load average and serialize E2E under the 
 | CMS integration gates and open evidence (verbose)      | [docs/cms-gates.md](./docs/cms-gates.md)       |
 | Agent rules and PR policy                              | [AGENTS.md](./AGENTS.md)                       |
 | Claude Code entry and permissions summary              | [CLAUDE.md](./CLAUDE.md)                       |
-| Repo-local agent skills                                | [.claude/skills/](./.claude/skills/)           |
+| Repo-local agent skills                                | [.agents/skills/](./.agents/skills/)           |
 | Living project state                                   | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)     |
 | Lessons (append-only)                                  | [docs/LESSONS.md](./docs/LESSONS.md)           |
 

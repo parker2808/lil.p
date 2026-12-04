@@ -15,4 +15,4 @@
 
 Repository entry points: [README.md](../README.md), [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md).
 
-Repo-local agent skills live under [.claude/skills/](../.claude/skills/).
+Repo-local agent skills live under [.agents/skills/](../.agents/skills/) (`.claude/skills` is a symlink for Claude Code).
