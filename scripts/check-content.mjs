@@ -9,6 +9,11 @@ const CONTENT_ROOTS = ['apps/web/', 'packages/ui/src/components/'];
 const CONTENT_SKIP = /\.(stories|test|spec)\.(tsx|ts|jsx|js)$/;
 const SKIP_SCAN = /^(pnpm-lock\.yaml|docs\/design\/)/;
 
+/** @param {import('node:fs').Stats} stat */
+export function shouldReadTrackedFile(stat) {
+  return !stat.isSymbolicLink();
+}
+
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
 
 const failures = [];
@@ -18,7 +23,7 @@ for (const file of files) {
     continue;
   }
   const stat = lstatSync(file);
-  if (!stat.isFile()) {
+  if (!shouldReadTrackedFile(stat)) {
     continue;
   }
   const text = readFileSync(file, 'utf8');

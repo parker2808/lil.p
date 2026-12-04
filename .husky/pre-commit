@@ -6,7 +6,7 @@ case "$branch" in
     ;;
 esac
 
-pnpm exec lint-staged --no-stash || exit $?
+pnpm exec lint-staged || exit $?
 
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks protect --staged --redact
