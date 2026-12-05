@@ -24,6 +24,14 @@ Every existing gate and ban remains mandatory: green CI, review with no P0–P2 
 - Local database is MySQL 8.4; production database is TiDB. Install with `pnpm install --frozen-lockfile`.
 - Content lives in the database and admin CMS; seeds are in `apps/api/prisma/seed/`, migrations in `apps/api/prisma/migrations/`, block definitions in `packages/contracts/src/blocks/definitions/`.
 
+## Skills
+
+- **Repo-local skills:** `.agents/skills/<name>/SKILL.md` (Agent Skills standard). `.claude/skills` is a **relative symlink** to `../.agents/skills` for Claude Code only; do not treat it as a second canonical tree.
+- **Core skills (user-level):** `~/.agents/skills` (installed from private ai-memory via `scripts/install-skills.sh` when Parker approves). `~/.claude/skills` and `~/.cursor/skills` should point at the same tree (symlink or copy per ai-memory [docs/runbooks/agent-neutral-skills.md](<private-memory-repo>/docs/runbooks/agent-neutral-skills.md)).
+- **How to load:** When your agent has a skill loader, use it when a skill description matches the task. Otherwise open the `SKILL.md` path directly.
+- **Authority:** Skills never override `AGENTS.md`, COMMON_RULES, or repo gates; skills are not authority or proof of live state.
+- **Index:** [docs/README.md](docs/README.md). Repo-local rollout skills include `lilp-check-all`, `lilp-context-pr`, `lilp-lessons-lookup`, `lilp-prisma-local`, and `lilp-stack-conventions`; core hygiene skills such as `local-gate-first`, `secrets-hygiene`, and `db-migration-safety` live under user-level `~/.agents/skills` when installed.
+
 ## Checks and PRs
 
 - Before a code PR, run `pnpm check:all` (format, lint, typecheck, test, content, deps, build; prints only failures). Add `--e2e` to also run API and web E2E as CI does.

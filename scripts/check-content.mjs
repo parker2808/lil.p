@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const PHONE = /(?:\+84[\s.-]?\d{8,13}|\b0\d{8,10}\b)/g;
@@ -9,12 +9,21 @@ const CONTENT_ROOTS = ['apps/web/', 'packages/ui/src/components/'];
 const CONTENT_SKIP = /\.(stories|test|spec)\.(tsx|ts|jsx|js)$/;
 const SKIP_SCAN = /^(pnpm-lock\.yaml|docs\/design\/)/;
 
+/** @param {import('node:fs').Stats} stat */
+export function shouldReadTrackedFile(stat) {
+  return !stat.isSymbolicLink();
+}
+
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
 
 const failures = [];
 
 for (const file of files) {
   if (SKIP_SCAN.test(file)) {
+    continue;
+  }
+  const stat = lstatSync(file);
+  if (!shouldReadTrackedFile(stat)) {
     continue;
   }
   const text = readFileSync(file, 'utf8');

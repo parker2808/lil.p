@@ -36,7 +36,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 5. Workflow
 
-- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [README setup](README.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
+- Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [local development setup](docs/development.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
 - Branch off `main`, conventional commits, open a PR, monitor CI until all checks are green.
 - Stacked PRs are OK. **Never merge without Parker's explicit OK.**
 
@@ -48,7 +48,13 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
-- 26 Nov 2026 C3 consumer switch (this PR): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Upgrade Next.js / `eslint-config-next` to 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory now live in `parker2808/cms-core`. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
+- 5 Dec 2026 C3 consumer switch (PR #280, merge-sync): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Next.js / `eslint-config-next` at 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory run in `parker2808/cms-core`; lil.p docs under `docs/cms-gates.md` and `vendor/cms-core/README.md` describe the vendored install. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
+
+- 5 Dec 2026 chore/agents-edit-ask: `.claude/settings.json` `ask` array adds `Edit(.agents/**)` and `Write(.agents/**)` alongside existing `.claude/**` entries; CLAUDE.md and docs/claude-setup.md aligned. Permissions only; no runtime, CI, or deploy change.
+
+- 4 Dec 2026 docs/agent-neutral-skills: canonical repo-local skills under `.agents/skills/`; `.claude/skills` symlink for Claude Code; `check-content` skips symlinks. README and docs index repointed. Docs only; no runtime, CI, or deploy change.
+
+- 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
 
@@ -496,7 +502,13 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 9. Changelog
 
-- 26 Nov 2026: C3 — consume pinned `@parker2808/cms-core` `v0.1.0` tarball from `vendor/cms-core/`, remove workspace `packages/cms-core`, update Docker/Render/CI/Vercel build checks, bump Next.js to 16.4.5, and fix README contracts build to `pnpm --filter "@portfolio/contracts..." build`. No production cutover.
+- 5 Dec 2026: C3 — consume pinned `@parker2808/cms-core` `v0.1.0` tarball from `vendor/cms-core/`, remove workspace `packages/cms-core`, update Docker/Render/CI/Vercel build checks, keep Next.js at 16.4.5, and retain `pnpm --filter "@portfolio/contracts..." build` after main README/docs split. No production cutover.
+
+- 5 Dec 2026: Add Claude Code `ask` rules for `Edit(.agents/**)` and `Write(.agents/**)`; document alongside `.claude/**` in CLAUDE.md and docs/claude-setup.md. Permissions/docs only; no runtime change.
+
+- 4 Dec 2026: Progressive-disclosure README (short front door + docs index), relocated verbatim setup/CMS prose under `docs/`, repo-local Claude skills under `.claude/skills/`, and AGENTS/CLAUDE pointers to the skills list. Docs only; no runtime change.
+
+- 2 Dec 2026: Align root README local-setup examples for building `@portfolio/contracts` with CI's `pnpm --filter "@portfolio/contracts..." build` form. Docs only; no runtime change.
 
 - 24 Nov 2026: Add Claude Code repository settings and setup documentation, and align AGENTS.md with Parker's 24/7 operating rule (merge/deploy time windows and quiet hours removed from the gate list). Docs/config only; no runtime change or deploy.
 

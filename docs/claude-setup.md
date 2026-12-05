@@ -24,7 +24,7 @@ Trade-off: denying `~/.t3/userdata` also blocks T3 chat attachments stored there
 
 ## Deploys and merges
 
-Denied: `vercel --prod`, `render deploy`, `docker compose -f compose.prod.yml`, `pnpm prod:*` and `launchctl` start/stop/restart/kickstart/load/unload. Other `vercel`, `render`, `launchctl` and `docker compose` use, `gh pr merge`, and any edit to `.claude/**` ask first. A passing local gate alone never authorizes a merge or deploy; see COMMON_RULES §3 via [`AGENTS.md`](../AGENTS.md#full-decision-authority).
+Denied: `vercel --prod`, `render deploy`, `docker compose -f compose.prod.yml`, `pnpm prod:*` and `launchctl` start/stop/restart/kickstart/load/unload. Other `vercel`, `render`, `launchctl` and `docker compose` use, `gh pr merge`, and any edit to `.claude/**` or `.agents/**` ask first. A passing local gate alone never authorizes a merge or deploy; see COMMON_RULES §3 via [`AGENTS.md`](../AGENTS.md#full-decision-authority).
 
 ## Limits
 

@@ -211,7 +211,9 @@
       "Bash(docker compose*)",
       "Bash(gh pr merge*)",
       "Edit(.claude/**)",
-      "Write(.claude/**)"
+      "Write(.claude/**)",
+      "Edit(.agents/**)",
+      "Write(.agents/**)"
     ]
   }
 }
