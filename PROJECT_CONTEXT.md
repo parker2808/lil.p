@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 5 Dec 2026 chore/agents-edit-ask: `.claude/settings.json` `ask` array adds `Edit(.agents/**)` and `Write(.agents/**)` alongside existing `.claude/**` entries; CLAUDE.md and docs/claude-setup.md aligned. Permissions only; no runtime, CI, or deploy change.
+
 - 4 Dec 2026 docs/agent-neutral-skills: canonical repo-local skills under `.agents/skills/`; `.claude/skills` symlink for Claude Code; `check-content` skips symlinks. README and docs index repointed. Docs only; no runtime, CI, or deploy change.
 
 - 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
@@ -499,6 +501,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 5 Dec 2026: Add Claude Code `ask` rules for `Edit(.agents/**)` and `Write(.agents/**)`; document alongside `.claude/**` in CLAUDE.md and docs/claude-setup.md. Permissions/docs only; no runtime change.
 
 - 4 Dec 2026: Progressive-disclosure README (short front door + docs index), relocated verbatim setup/CMS prose under `docs/`, repo-local Claude skills under `.claude/skills/`, and AGENTS/CLAUDE pointers to the skills list. Docs only; no runtime change.
 
