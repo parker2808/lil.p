@@ -11,7 +11,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 ## 2. Stack (confirmed)
 
 - pnpm 10 monorepo, Node 22. Prettier + Husky + commitlint (conventional commits) at root.
-- Web: Next.js 16.4.3, React 19.3.
+- Web: Next.js 16.4.5, React 19.3.
 - API: NestJS 11, Prisma 7 (mariadb adapter). JWT auth with `admin` / `user` roles. Swagger at `/api/docs` (off in production).
 - DB: MySQL 8.4 (Docker) locally, TiDB Cloud Serverless in production.
 - Editor: Tiptap (core + free extensions only), Markdown storage, shadcn toolbar.
@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 5 Dec 2026 C3 consumer switch (PR #280, merge-sync): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Next.js / `eslint-config-next` at 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory run in `parker2808/cms-core`; lil.p docs under `docs/cms-gates.md` and `vendor/cms-core/README.md` describe the vendored install. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
+
 - 5 Dec 2026 chore/agents-edit-ask: `.claude/settings.json` `ask` array adds `Edit(.agents/**)` and `Write(.agents/**)` alongside existing `.claude/**` entries; CLAUDE.md and docs/claude-setup.md aligned. Permissions only; no runtime, CI, or deploy change.
 
 - 4 Dec 2026 docs/agent-neutral-skills: canonical repo-local skills under `.agents/skills/`; `.claude/skills` symlink for Claude Code; `check-content` skips symlinks. README and docs index repointed. Docs only; no runtime, CI, or deploy change.
@@ -55,8 +57,6 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - 4 Dec 2026 docs/agent-presentation-skills PR: root README is a short front door; verbatim CMS/setup prose lives in `docs/cms-gates.md`, `docs/development.md`, `docs/production.md`, and `docs/architecture.md`; `docs/README.md` indexes docs and `.claude/skills/*` lists repo-local rollout skills. Parker approved `.claude/**` skill files for this rollout; `.claude/settings.json` unchanged. No runtime, CI, or deploy change.
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
-
-- 24 Nov 2026 pre-existing build advisory (not fixed here): `apps/web` pins Next.js 16.4.3 and `next build` alternates between failing with `SecurityFatalError` ("Your version of Next.js is affected by a known security vulnerability") and passing; an immediate retry of the same command passes. Reproduced on untouched `origin/main` `8e30d30a` (run 1 fail, run 2 pass) and on this branch (`pnpm check:all` runs 1 and 3 failed at build, runs 2 and 4 passed), so it is not caused by this branch. Needs a separate reviewed Next.js security upgrade PR; do not upgrade inside docs/config PRs. A bare `pnpm check:all` can therefore need one rerun of the build step.
 
 - 2026-11-16 Goal B: plan an independent CMS backend/admin and **new** database, not a second admin writing to lil.p's database. Private cms-core plan is linked from `docs/plans/cms-admin-separation.md`; C3 packaging stays separate. No prod export/provision/migration/deploy authorized by this pointer.
 
@@ -501,6 +501,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 5 Dec 2026: C3 — consume pinned `@parker2808/cms-core` `v0.1.0` tarball from `vendor/cms-core/`, remove workspace `packages/cms-core`, update Docker/Render/CI/Vercel build checks, keep Next.js at 16.4.5, and retain `pnpm --filter "@portfolio/contracts..." build` after main README/docs split. No production cutover.
 
 - 5 Dec 2026: Add Claude Code `ask` rules for `Edit(.agents/**)` and `Write(.agents/**)`; document alongside `.claude/**` in CLAUDE.md and docs/claude-setup.md. Permissions/docs only; no runtime change.
 

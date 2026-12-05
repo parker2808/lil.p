@@ -7,13 +7,13 @@ description: Where lil.p stack pieces live (Next 16, React 19, Nest 11, Prisma 7
 
 Confirm versions in `package.json` files before citing numbers (do not guess).
 
-| Area                 | Location                                                           | Typical core skill                                |
-| -------------------- | ------------------------------------------------------------------ | ------------------------------------------------- |
-| Public/admin web     | `apps/web` — Next **16.x**, React **19.x**, App Router, `proxy.ts` | `react-next-conventions`, `nextjs-best-practices` |
-| API                  | `apps/api` — Nest **11.x**, Prisma **7.x**                         | `nestjs-best-practices`, `prisma-best-practices`  |
-| HTTP contracts       | `packages/contracts` — Zod **4.x**                                 | (contracts in repo; validate with tests)          |
-| UI / Tailwind        | `packages/ui` — shadcn, Tailwind **4**                             | `shadcn-tailwind-conventions`                     |
-| CMS core (workspace) | `packages/cms-core`                                                | follow package README and specs                   |
+| Area                | Location                                                                 | Typical core skill                                |
+| ------------------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| Public/admin web    | `apps/web` — Next **16.x**, React **19.x**, App Router, `proxy.ts`       | `react-next-conventions`, `nextjs-best-practices` |
+| API                 | `apps/api` — Nest **11.x**, Prisma **7.x**                               | `nestjs-best-practices`, `prisma-best-practices`  |
+| HTTP contracts      | `packages/contracts` — Zod **4.x**                                       | (contracts in repo; validate with tests)          |
+| UI / Tailwind       | `packages/ui` — shadcn, Tailwind **4**                                   | `shadcn-tailwind-conventions`                     |
+| CMS core (vendored) | `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (`@parker2808/cms-core`) | vendor README; gates live in private core repo    |
 
 ## Monorepo commands
 

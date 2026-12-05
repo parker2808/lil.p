@@ -59,7 +59,7 @@ Run these in order from the repo root. Every step is needed once per fresh clone
    docker compose ps
    ```
 
-4. **Build the shared contracts.** The API, the seed, and the web app import `packages/contracts/dist/`, which is not in git:
+4. **Build the shared contracts** (and their pinned dependencies, including the vendored `@parker2808/cms-core` tarball). The API, the seed, and the web app import `packages/contracts/dist/`, which is not in git:
 
    ```bash
    pnpm --filter "@portfolio/contracts..." build
