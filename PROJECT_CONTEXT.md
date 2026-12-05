@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 5 Dec 2026 Goal B dropped: no separate CMS API, separate admin site, new TiDB database, or Page migration. Content, `apps/web/app/admin`, API modules, and DB stay in lil.p. `@parker2808/cms-core` is the UI package plus Parker's component/page editor site; lil.p inherits that UI from `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (C3, v0.1.0) with local style overrides. Recorded in `docs/plans/cms-admin-separation.md`; cms-core main `1b47cfe` via PRs #24 and #25 (old plan under cms-core `docs/archive/`). Docs only; no runtime, CI, or deploy change.
+
 - 5 Dec 2026 C3 consumer switch (PR #280, merge-sync): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Next.js / `eslint-config-next` at 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory run in `parker2808/cms-core`; lil.p docs under `docs/cms-gates.md` and `vendor/cms-core/README.md` describe the vendored install. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
 
 - 5 Dec 2026 chore/agents-edit-ask: `.claude/settings.json` `ask` array adds `Edit(.agents/**)` and `Write(.agents/**)` alongside existing `.claude/**` entries; CLAUDE.md and docs/claude-setup.md aligned. Permissions only; no runtime, CI, or deploy change.
@@ -58,7 +60,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 - 24 Nov 2026 Claude Code setup: `CLAUDE.md`, `.claude/settings.json` and `docs/claude-setup.md` define repository-scoped permissions. Feature-branch pushes (`chore|feat|fix|docs|test/*`) are allowed; pushes to `main`, force pushes, production deploys and bot-job restarts are denied. T3 worktrees under `~/.t3/worktrees` stay usable (only `~/.t3` userdata, runtime, caches and auth/token/secret files are denied). The globs are best-effort; branch protection and review are the real guard. No runtime behavior, production action, or merge is included.
 
-- 2026-11-16 Goal B: plan an independent CMS backend/admin and **new** database, not a second admin writing to lil.p's database. Private cms-core plan is linked from `docs/plans/cms-admin-separation.md`; C3 packaging stays separate. No prod export/provision/migration/deploy authorized by this pointer.
+- 2026-11-16 Goal B (**superseded 5 Dec 2026**): plan an independent CMS backend/admin and **new** database, not a second admin writing to lil.p's database. Private cms-core plan was linked from `docs/plans/cms-admin-separation.md`; C3 packaging stays separate. Drop decision and current scope: 5 Dec 2026 §7 bullet above.
 
 - 2026-11-16 CI throughput: ten green D6/#208 five-shard runs had median web build-to-aggregate 926 seconds, with shard 5 consistently critical (median 823 seconds); one D6 spec alone took 392 seconds in run `43821569457`. Main `5ea13342` five-shard baseline `43856042888` took 891 seconds build-to-aggregate. Main already caches pnpm/Next/Playwright and shares one build artifact. Eight free shards now include the integrated D6 visual/SSR pins, one worker and MySQL per shard, and retain every required gate. Compare exact-head post-change CI before claiming a final-main speedup. See `docs/specs/2026-11-16-ci-web-e2e-throughput.md`.
 
@@ -501,6 +503,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 5 Dec 2026: Record Parker’s decision to drop Goal B (separate CMS API, admin site, new TiDB DB, Page migration). Update `docs/plans/cms-admin-separation.md`, README, and `docs/cms-gates.md`; add §7 pointer. Clarify cms-core as UI package plus editor site; lil.p inherits via vendored v0.1.0 tarball. Docs only; no runtime or production change.
 
 - 5 Dec 2026: C3 — consume pinned `@parker2808/cms-core` `v0.1.0` tarball from `vendor/cms-core/`, remove workspace `packages/cms-core`, update Docker/Render/CI/Vercel build checks, keep Next.js at 16.4.5, and retain `pnpm --filter "@portfolio/contracts..." build` after main README/docs split. No production cutover.
 
