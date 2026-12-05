@@ -4,7 +4,7 @@ Public portfolio monorepo: Next.js site and admin (`apps/web`), NestJS API (`app
 
 Layout and naming: [STRUCTURE.md](./STRUCTURE.md). Build plan: [docs/PLAN.md](./docs/PLAN.md). Full documentation index: [docs/README.md](./docs/README.md).
 
-The [Goal B independent admin pointer](./docs/plans/cms-admin-separation.md) tracks a separate CMS backend, admin site and **new database** as a proposed, unexecuted follow-up.
+Goal B was **dropped 5 Dec 2026**; see [docs/plans/cms-admin-separation.md](./docs/plans/cms-admin-separation.md). **Still dropped:** a separate CMS API, a separate admin site, a new TiDB database, and Page migration. Content, `apps/web/app/admin`, NestJS API modules (pages, auth, media, and the rest), and lil.p's database stay in this repo. [`@parker2808/cms-core`](https://github.com/parker2808/cms-core) is the UI package and Parker's component/page editor site; lil.p inherits that UI from the vendored `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (v0.1.0) and overrides styles where needed.
 
 ## Stack
 
