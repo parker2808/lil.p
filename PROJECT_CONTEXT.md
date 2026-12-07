@@ -48,7 +48,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
-- 5 Dec 2026 Goal B dropped: no separate CMS API, separate admin site, new TiDB database, or Page migration. Content, `apps/web/app/admin`, API modules, and DB stay in lil.p. `@parker2808/cms-core` is the UI package plus Parker's component/page editor site; lil.p inherits that UI from `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (C3, v0.1.0) with local style overrides. Recorded in `docs/plans/cms-admin-separation.md`; cms-core main `1b47cfe` via PRs #24 and #25 (old plan under cms-core `docs/archive/`). Docs only; no runtime, CI, or deploy change.
+- 5 Dec 2026 Goal B dropped: no separate CMS API, separate admin site, new TiDB database, or Page migration. Content, `apps/web/app/admin`, API modules, and DB stay in lil.p. `@parker2808/cms-core` is the package only: UI primitives, tree/renderer/editor logic, contracts, and `theme.css`. The admin/editor site stays in lil.p at `apps/web/app/admin`. lil.p inherits that UI from `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (C3, v0.1.0) with local style overrides. Recorded in `docs/plans/cms-admin-separation.md`; cms-core main `1b47cfe` via PRs #24 and #25 (old plan under cms-core `docs/archive/`). Docs only; no runtime, CI, or deploy change.
 
 - 5 Dec 2026 C3 consumer switch (PR #280, merge-sync): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Next.js / `eslint-config-next` at 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory run in `parker2808/cms-core`; lil.p docs under `docs/cms-gates.md` and `vendor/cms-core/README.md` describe the vendored install. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
 
@@ -504,7 +504,9 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 9. Changelog
 
-- 5 Dec 2026: Record Parker’s decision to drop Goal B (separate CMS API, admin site, new TiDB DB, Page migration). Update `docs/plans/cms-admin-separation.md`, README, and `docs/cms-gates.md`; add §7 pointer. Clarify cms-core as UI package plus editor site; lil.p inherits via vendored v0.1.0 tarball. Docs only; no runtime or production change.
+- 7 Dec 2026: Correct the Goal B drop docs so `@parker2808/cms-core` is described as the package only (UI primitives, tree/renderer/editor logic, contracts, and `theme.css`); the admin/editor site stays in lil.p at `apps/web/app/admin`. Docs only; no runtime or production change.
+
+- 5 Dec 2026: Record Parker’s decision to drop Goal B (separate CMS API, admin site, new TiDB DB, Page migration). Update `docs/plans/cms-admin-separation.md`, README, and `docs/cms-gates.md`; add §7 pointer. cms-core is the package only (UI primitives, tree/renderer/editor logic, contracts, and `theme.css`); the admin/editor site stays in lil.p at `apps/web/app/admin`. lil.p inherits via vendored v0.1.0 tarball. Docs only; no runtime or production change.
 
 - 5 Dec 2026: C3 — consume pinned `@parker2808/cms-core` `v0.1.0` tarball from `vendor/cms-core/`, remove workspace `packages/cms-core`, update Docker/Render/CI/Vercel build checks, keep Next.js at 16.4.5, and retain `pnpm --filter "@portfolio/contracts..." build` after main README/docs split. No production cutover.
 
