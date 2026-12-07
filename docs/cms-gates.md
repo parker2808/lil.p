@@ -1,6 +1,6 @@
 # CMS gates and integration status
 
-The [Goal B independent admin pointer](./plans/cms-admin-separation.md) tracks a separate CMS backend, admin site and **new database** as a proposed, unexecuted follow-up.
+Goal B was **dropped 5 Dec 2026**; see [docs/plans/cms-admin-separation.md](./plans/cms-admin-separation.md). **Still dropped:** a separate CMS API, a separate admin site, a new TiDB database, and Page migration. Content, `apps/web/app/admin`, API modules, and lil.p's database stay here. `@parker2808/cms-core` is the package only: UI primitives, tree/renderer/editor logic, contracts, and `theme.css`. The admin/editor site stays in lil.p at `apps/web/app/admin`. lil.p inherits that UI via `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (v0.1.0) with local style overrides—not a second CMS API, admin host, or database.
 
 Web E2E CI distributes registered specs over eight free runners with isolated databases, preserving the required aggregate, visual/AA/WCAG gates and build provenance; see the [throughput measurements](./specs/2026-11-16-ci-web-e2e-throughput.md). The integrated D6 spec registry and pins are included in this eight-shard assignment.
 
