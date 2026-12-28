@@ -48,6 +48,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
+- 28 Dec 2026 docs/add-ready-e2e-agents: AGENTS.md documents the `ready-e2e` label before merge when `ci.yml` runs API and web E2E on a PR. Docs only; no runtime, CI, or deploy change.
+
 - 5 Dec 2026 Goal B dropped: no separate CMS API, separate admin site, new TiDB database, or Page migration. Content, `apps/web/app/admin`, API modules, and DB stay in lil.p. `@parker2808/cms-core` is the package only: UI primitives, tree/renderer/editor logic, contracts, and `theme.css`. The admin/editor site stays in lil.p at `apps/web/app/admin`. lil.p inherits that UI from `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` (C3, v0.1.0) with local style overrides. Recorded in `docs/plans/cms-admin-separation.md`; cms-core main `1b47cfe` via PRs #24 and #25 (old plan under cms-core `docs/archive/`). Docs only; no runtime, CI, or deploy change.
 
 - 5 Dec 2026 C3 consumer switch (PR #280, merge-sync): remove in-repo `packages/cms-core`; pin contracts/API/web/fixture to the verified `vendor/cms-core/parker2808-cms-core-0.1.0.tgz` release asset (`v0.1.0`, SHA-256 checked). Next.js / `eslint-config-next` at 16.4.5 for the November 2026 advisories. Theme/tree browser matrices and core unit inventory run in `parker2808/cms-core`; lil.p docs under `docs/cms-gates.md` and `vendor/cms-core/README.md` describe the vendored install. No production deploy, registry token, or Page-read cutover (#277 / P2) in this PR.
@@ -503,6 +505,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 28 Dec 2026: Document the `ready-e2e` label requirement in AGENTS.md before asking for merge when CI runs E2E on a PR. Docs only; no runtime or production change.
 
 - 7 Dec 2026: Correct the Goal B drop docs so `@parker2808/cms-core` is described as the package only (UI primitives, tree/renderer/editor logic, contracts, and `theme.css`); the admin/editor site stays in lil.p at `apps/web/app/admin`. Docs only; no runtime or production change.
 

@@ -34,7 +34,7 @@ Every existing gate and ban remains mandatory: green CI, review with no P0–P2 
 
 ## Checks and PRs
 
-- Before a code PR, run `pnpm check:all` (format, lint, typecheck, test, content, deps, build; prints only failures). Add `--e2e` to also run API and web E2E as CI does.
+- Before a code PR, run `pnpm check:all` (format, lint, typecheck, test, content, deps, build; prints only failures). Add `--e2e` to also run API and web E2E as CI does. On a PR where `ci.yml` runs, add the `ready-e2e` label to the PR before asking for a merge (`gh pr edit <n> --add-label ready-e2e`); without it CI skips API and web E2E. On such a PR, every required job, including each web E2E shard, must succeed on the head SHA.
 - For docs-only work, run Prettier on changed files and `pnpm check:content`. Report check results in the PR.
 - CI in `.github/workflows/ci.yml` uses `.github/actions/setup`; keep job timeouts and cancellation of stale PR runs.
 - Use a `<type>/<topic>` branch and conventional commits (commitlint). Open one PR and watch CI until green.
