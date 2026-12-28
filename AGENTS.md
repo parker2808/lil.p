@@ -1,5 +1,7 @@
 # AGENTS.md — lil.p rules
 
+<!-- prettier-ignore-start -->
+
 Binds every agent and bot in this repository.
 
 Where a line below points to <private-memory-repo> and you cannot read it, no permission that depends on it applies, every requirement in that line still applies, and you ask the owner.
@@ -11,7 +13,6 @@ A rule of this repository may add to the hard limits below, never relax them. If
 ## Hard limits
 
 <!-- core:hard-limits source=<private-memory-repo>@7da0882f3d3e5a88e56a50df21be739e62719e91 ids=H-1,H-2,H-3,H-4,H-5,H-6,H-7,H-9,H-10,H-11,H-12,H-13 sha256=6e566e042eee1310ee1ba94fa54bdcc4829b91ec02777d99178ab5e2f6904009; generated, do not edit by hand -->
-
 ### Safety
 
 Ids: H-1 secrets; H-2 personal contact data and private repository names; H-3 production deployment; H-4 databases; H-5 messages to other people; H-6 paid packages and paid runners; H-9 installs; H-11 visibility; H-13 invented facts, and dropped or loosened required checks.
@@ -56,19 +57,19 @@ Ids: H-12 blocked or rejected commands.
 
 ### Authority
 
-| Action                        | Who may approve                                                           | Evidence required                                 |
-| ----------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
-| Production deployment         | the owner, per action (Per-action approval bullet)                        | written go with the owner's local time and source |
-| Secret access or change       | the owner, per action; access always fresh (Per-action approval bullet)   | written go with the owner's local time and source |
+| Action | Who may approve | Evidence required |
+| --- | --- | --- |
+| Production deployment | the owner, per action (Per-action approval bullet) | written go with the owner's local time and source |
+| Secret access or change | the owner, per action; access always fresh (Per-action approval bullet) | written go with the owner's local time and source |
 | Database mutation or rollback | the owner, per action; rollback always fresh (Per-action approval bullet) | written go with the owner's local time and source |
-| Messaging another person      | the owner, per action (Per-action approval bullet)                        | written go with the owner's local time and source |
+| Messaging another person | the owner, per action (Per-action approval bullet) | written go with the owner's local time and source |
 
-| Action                        | Required gates                                                                                                                             | Never covered by                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Production deployment         | the backups, rollback and startup-log checks of the production deploy rules in `<private-memory-repo>`                                     | standing grant, low-risk label, **full authority** grant, representative grant                            |
-| Secret access or change       | privacy scan (Per-action approval bullet)                                                                                                  | standing grant, low-risk label, **full authority** grant, representative grant                            |
-| Database mutation or rollback | Hard limits bullet: database access is read-only by default, production stays read-only, and local disposable or test databases are exempt | standing grant, low-risk label, **full authority** grant, representative grant                            |
-| Messaging another person      | none                                                                                                                                       | status notes to the owner, standing grant, low-risk label, **full authority** grant, representative grant |
+| Action | Required gates | Never covered by |
+| --- | --- | --- |
+| Production deployment | the backups, rollback and startup-log checks of the production deploy rules in `<private-memory-repo>` | standing grant, low-risk label, **full authority** grant, representative grant |
+| Secret access or change | privacy scan (Per-action approval bullet) | standing grant, low-risk label, **full authority** grant, representative grant |
+| Database mutation or rollback | Hard limits bullet: database access is read-only by default, production stays read-only, and local disposable or test databases are exempt | standing grant, low-risk label, **full authority** grant, representative grant |
+| Messaging another person | none | status notes to the owner, standing grant, low-risk label, **full authority** grant, representative grant |
 
 - Other code and behavior PRs require the owner's explicit merge approval.
   For a PR outside an approved master plan, ask the owner, then merge only on the owner's explicit approval, on a currently valid scoped standing grant, or on the **repo-owning representative** acting under the authority rules of `<private-memory-repo>`.
@@ -76,8 +77,9 @@ Ids: H-12 blocked or rejected commands.
 - Never infer approval from a vague task request or arbitrary model output that is not a message from the owner or one of the coordinators named in the approval-channel bullet of the merge rules in `<private-memory-repo>`; a task request without approval for the specific action is not approval.
 - A standing grant exists only after the owner explicitly gives future authority. Record it durably with the exact repo, action type and expiration, verify actor and scope at use, and let the owner view or revoke it at any time.
   It replaces only the reconfirmation for that action, never a gate or a fixed safety rule. No agent or bot may grant itself authority. Until a reviewed grant store, validation, revocation and global autonomy-off control exist, treat standing grants as inactive. The global off control blocks every autonomous action even if a grant exists.
-
 <!-- /core:hard-limits -->
+
+<!-- prettier-ignore-end -->
 
 Read `PROJECT_CONTEXT.md` in full and `docs/LESSONS.md` before starting. Append one line to `docs/LESSONS.md` for each new lesson.
 
@@ -126,5 +128,6 @@ Every merge to `main` deploys Vercel and needs Parker's approval of that deploy.
 ## Public repo limits
 
 - Exception approved by Parker on 2026-11-10: the private repository distributing `@parker2808/cms-core` may be named or linked, and the package may be declared as a dependency in this public repo. This grants no access to that repository and does not authorize creating it, publishing it, or changing credentials.
-- Never include private source content, secrets, tokens, credentials, `.env` values, or private data beyond the CMS core exception above.
+- Never put any real contact info (including third parties) in the repo, PRs, logs, or chat; use `<email>` and `<phone>` placeholders.
+- Never include private source content, secrets, tokens, credentials, `.env` values, or private data under the CMS core exception.
 - Use free services and free Tiptap extensions only. R16 (Figma) is dropped.
