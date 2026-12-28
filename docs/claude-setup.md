@@ -10,7 +10,7 @@ Claude Code reads the short entry point in [`CLAUDE.md`](../CLAUDE.md) and the c
 - The local gate: `pnpm check:all` (also `--static`, `--no-build`, `--e2e`), `pnpm format:check|lint|typecheck|test|build|check:content|check:deps|check:placeholders`, `pnpm install --frozen-lockfile`, and Prettier on explicit files.
 - The same gate commands wrapped in `lockf ~/.t3/locks/lilp-e2e.lock` (macOS has no `flock`; `lockf` takes the same lock path), plus `sysctl -n vm.loadavg` and `uptime` for the load check.
 - Exact read-only Git forms: `git status`, `git diff` (plain, `--stat`, `--cached`, `--check`, `origin/main...HEAD`), `git log --oneline` variants, `git show --stat|--name-only`, and listing forms of `git branch`. `git diff/show/log --no-index` and `--output` are denied because they can read or write outside the repository.
-- `git fetch origin`, `git add`, `git commit -m` (`git add -f` is denied so ignored files cannot be forced in), and gate worktrees: `git worktree add --detach ~/.t3/worktrees/lil.p/gate-<sha> origin/main`, `git worktree remove` of the same path, `git worktree list`. Paths containing `..` are denied.
+- `git fetch origin`, `git add`, `git commit -m` (`git add -f` is denied so ignored files cannot be forced in), and gate worktrees: `git worktree add --detach ~/.t3/worktrees/lil.p/gate-<sha> origin/main`, plain `git worktree remove` of the same path (never `--force` or `-f`), `git worktree list`. Paths containing `..` are denied.
 
 ## Pushes (decision 24 Nov 2026)
 
@@ -28,7 +28,7 @@ Denied: `vercel --prod`, `render deploy`, `docker compose -f compose.prod.yml`, 
 
 ## Limits
 
-These are best-effort glob rules. `Read` denies do not cover every Bash reader (`cat`, `rg`, `node -e`), and a glob cannot express "exactly one refspec". The real guards are server-side branch protection on `main`, green CI, and review of every PR; the same rules apply to other tools and to shell access outside Claude Code's permission matcher.
+These are best-effort glob rules. `Read` denies do not cover every Bash reader (`cat`, `rg`, `node -e`), and a glob cannot express "exactly one refspec". Worktree removal is allow-listed only without `--force` or `-f`; if plain `git worktree remove` refuses, keep the worktree and report the path. The real guards are server-side branch protection on `main`, green CI, and review of every PR; the same rules apply to other tools and to shell access outside Claude Code's permission matcher.
 
 ## Gate
 

@@ -1,6 +1,6 @@
 ---
 name: lilp-context-pr
-description: PROJECT_CONTEXT.md sections 7 and 9 update rules, context-check CI, skip-context only with Parker's OK, branch naming, and no merge without Parker's explicit OK.
+description: PROJECT_CONTEXT.md sections 7 and 9 update rules, context-check CI, skip-context only with Parker's OK, branch naming, and merge only with Parker's explicit approval naming the PR or an approved master plan.
 ---
 
 # Context and PR policy
@@ -22,7 +22,7 @@ Use the `skip-context` label only with Parker's explicit OK (rare). Docs-only ex
 
 ## Merge
 
-Never merge to `main` without Parker's explicit OK. Green CI and review gates in [AGENTS.md](../../../AGENTS.md) remain mandatory.
+Merge to `main` only with Parker's explicit approval naming the PR, or as the repo-owning representative or the T3 lead named in an approved master plan that names this repo, after every gate. A merge that deploys to production also needs Parker's approval of that deploy. Green CI and review gates in [AGENTS.md](../../../AGENTS.md) remain mandatory.
 
 ## Checks
 
