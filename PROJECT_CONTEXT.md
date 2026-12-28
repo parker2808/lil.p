@@ -38,7 +38,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 - Local: copy `.env.example` to `.env`, then configure two distinct JWT secrets of at least 32 characters each (see [local development setup](docs/development.md#local-development)). Run `pnpm install && pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev` (web 3000, API 4000, Adminer 8080).
 - Branch off `main`, conventional commits, open a PR, monitor CI until all checks are green.
-- Stacked PRs are OK. **Never merge without Parker's explicit OK.**
+- Stacked PRs are OK. Merge to `main` only with Parker's explicit approval naming the PR, or as the repo-owning representative or the T3 lead named in an approved master plan that names this repo, after every gate. A merge that deploys to production also needs Parker's approval of that deploy.
 
 ## 6. Multi-agent rules
 
@@ -47,6 +47,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - Stay in scope; record anything out of scope in §7.
 
 ## 7. Open items
+
+- 28 Dec 2026 docs/inherit-shared-base: AGENTS.md adopts the shared hard-limit block, aligns full-authority and merge/deploy wording, and tightens Claude Code worktree removal rules (plain remove only). Docs and agent permissions only; no runtime, CI, or deploy change.
 
 - 28 Dec 2026 docs/add-ready-e2e-agents: AGENTS.md documents the `ready-e2e` label before merge when `ci.yml` runs API and web E2E on a PR. Docs only; no runtime, CI, or deploy change.
 
@@ -505,6 +507,8 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 - R13, R14, R7, R8, R6 (after priority list). R15 unranked.
 
 ## 9. Changelog
+
+- 28 Dec 2026: Adopt shared hard-limit rules in AGENTS.md, update merge/deploy authority text, Claude settings worktree deny rules, and context skill. Docs and permissions only; no runtime or production change.
 
 - 28 Dec 2026: Document the `ready-e2e` label requirement in AGENTS.md before asking for merge when CI runs E2E on a PR. Docs only; no runtime or production change.
 
