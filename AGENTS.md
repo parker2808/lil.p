@@ -12,7 +12,7 @@ A rule of this repository may add to the hard limits below, never relax them. If
 
 ## Hard limits
 
-<!-- core:hard-limits source=<private-memory-repo>@7da0882f3d3e5a88e56a50df21be739e62719e91 ids=H-1,H-2,H-3,H-4,H-5,H-6,H-7,H-9,H-10,H-11,H-12,H-13 sha256=6e566e042eee1310ee1ba94fa54bdcc4829b91ec02777d99178ab5e2f6904009; generated, do not edit by hand -->
+<!-- core:hard-limits source=<private-memory-repo>@540bf045cc418ea043b1da76d1c9eaba9ea2ff86 ids=H-1,H-2,H-3,H-4,H-5,H-6,H-7,H-9,H-10,H-11,H-12,H-13 sha256=1ed0bfcd687142b0912d565e7bb3b924a7012b325df472c9527b7123e37f39e7; generated, do not edit by hand -->
 ### Safety
 
 Ids: H-1 secrets; H-2 personal contact data and private repository names; H-3 production deployment; H-4 databases; H-5 messages to other people; H-6 paid packages and paid runners; H-9 installs; H-11 visibility; H-13 invented facts, and dropped or loosened required checks.
@@ -23,7 +23,7 @@ Ids: H-1 secrets; H-2 personal contact data and private repository names; H-3 pr
 - No paid packages unless the owner approves.
 - Never weaken or drop a required check and never use paid runners or on-demand usage.
 - For actions with an unsatisfied hard gate or an owner-only external step (such as creating an account or paying), do not act speculatively.
-- **Per-action approval:** Production deployment, secret access or change, database mutation or rollback, and messaging another person always require the owner's explicit per-action approval; a standing grant or low-risk label never waives it. Each production step needs the owner's written go.
+- **Per-action approval:** Production deployment, secret access or change, database mutation or rollback, and messaging another person always require the owner's explicit per-action approval; a standing grant or low-risk label never waives it. Each production step needs the owner's written go, except an in-scope merge by the lead coordinator thread named in an approved master plan under the in-force approved-plan entry of the exceptions register.
   Secret access and database rollback always require fresh approval. Status notes to the owner are not permission to contact anyone else. No autonomous action may bypass a privacy scan, required tests, a scoped authorization check, or an uncertain-effect hold.
 - Database access is read-only by default: production databases stay read-only, a hard stop that no approval lifts.
   A write to any other shared or live database needs the owner's per-action approval that names the database and the operation (Per-action approval bullet).
@@ -59,7 +59,7 @@ Ids: H-12 blocked or rejected commands.
 
 | Action | Who may approve | Evidence required |
 | --- | --- | --- |
-| Production deployment | the owner, per action (Per-action approval bullet) | written go with the owner's local time and source |
+| Production deployment | the owner, per action; or, for a merge inside an approved master plan, the lead coordinator thread it names, under the in-force approved-plan entry of the exceptions register (Per-action approval bullet) | written go with the owner's local time and source, or the owner's approval of that master plan cited in the PR body |
 | Secret access or change | the owner, per action; access always fresh (Per-action approval bullet) | written go with the owner's local time and source |
 | Database mutation or rollback | the owner, per action; rollback always fresh (Per-action approval bullet) | written go with the owner's local time and source |
 | Messaging another person | the owner, per action (Per-action approval bullet) | written go with the owner's local time and source |
@@ -71,7 +71,7 @@ Ids: H-12 blocked or rejected commands.
 | Database mutation or rollback | Hard limits bullet: database access is read-only by default, production stays read-only, and local disposable or test databases are exempt | standing grant, low-risk label, **full authority** grant, representative grant |
 | Messaging another person | none | status notes to the owner, standing grant, low-risk label, **full authority** grant, representative grant |
 
-- Other code and behavior PRs require the owner's explicit merge approval.
+- Other code and behavior PRs require the owner's explicit merge approval, except a merge by the lead coordinator thread named in an approved master plan under the in-force approved-plan entry of the exceptions register.
   For a PR outside an approved master plan, ask the owner, then merge only on the owner's explicit approval, on a currently valid scoped standing grant, or on the **repo-owning representative** acting under the authority rules of `<private-memory-repo>`.
   Do not push directly to main or close a PR without the owner's explicit authorization.
 - Never infer approval from a vague task request or arbitrary model output that is not a message from the owner or one of the coordinators named in the approval-channel bullet of the merge rules in `<private-memory-repo>`; a task request without approval for the specific action is not approval.
@@ -121,9 +121,9 @@ Every existing gate and ban remains mandatory: green CI, review with no P0–P2 
 - CI in `.github/workflows/ci.yml` uses `.github/actions/setup`; keep job timeouts and cancellation of stale PR runs.
 - Use a `<type>/<topic>` branch and conventional commits (commitlint). Open one PR and watch CI until green.
 - Every PR, including stacked PRs, updates `PROJECT_CONTEXT.md` §7 and §9 when changing files outside `docs/`; `context-check` enforces a file change. Use `skip-context` only with Parker's OK.
-- Merge to `main` only with Parker's explicit approval naming the PR, or as the repo-owning representative or the T3 lead named in an approved master plan that names this repo, after every gate. A merge that deploys to production also needs Parker's approval of that deploy.
+- Merge to `main` only with Parker's explicit approval naming the PR, or as the repo-owning representative or the T3 lead named in an approved master plan that names this repo, after every gate. A merge that deploys to production also needs Parker's approval of that deploy, except a merge by the T3 lead named in an approved master plan under the approved-plan entry of the exceptions register in `<private-memory-repo>`.
 
-Every merge to `main` deploys Vercel and needs Parker's approval of that deploy. A merge touching a `render.yaml` `buildFilter` path also deploys the API, whose start runs `prisma migrate deploy`. If the deploy a merge starts runs a production database write carried by a migration or PR, the PR states database, command, backup and rollback, and the approval comes from Parker directly, not relayed and not by GitHub comment.
+Every merge to `main` deploys Vercel and needs Parker's approval of that deploy, except a merge by the T3 lead named in an approved master plan under the approved-plan entry of the exceptions register in `<private-memory-repo>`. A merge touching a `render.yaml` `buildFilter` path also deploys the API, whose start runs `prisma migrate deploy`. If the deploy a merge starts runs a production database write carried by a migration or PR, the PR states database, command, backup and rollback, and the approval comes from Parker directly, not relayed and not by GitHub comment.
 
 ## Public repo limits
 
