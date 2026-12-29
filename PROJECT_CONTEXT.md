@@ -48,7 +48,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 7. Open items
 
-- 30 Dec 2026 docs/sync-approved-plan-merge: AGENTS.md refreshes the shared hard-limit block from ai-memory main and adds approved-plan merge/deploy wording for X19. Docs and agent rules only; merge of this PR deploys Vercel production per existing main behavior.
+- 30 Dec 2026 docs/sync-approved-plan-merge: AGENTS.md refreshes the shared hard-limit block from `<private-memory-repo>` main and adds approved-plan merge/deploy wording. Docs and agent rules only; merge of this PR deploys Vercel production per existing main behavior.
 
 - 28 Dec 2026 docs/inherit-shared-base: AGENTS.md adopts the shared hard-limit block, aligns full-authority and merge/deploy wording, and tightens Claude Code worktree removal rules (plain remove only). Docs and agent permissions only; no runtime, CI, or deploy change.
 
@@ -510,7 +510,7 @@ Mandatory reading for every agent. Update §7 and §9 in every PR, including sta
 
 ## 9. Changelog
 
-- 30 Dec 2026: Sync AGENTS.md hard-limit block and merge/deploy rules with approved-plan (X19) wording. Docs only until merged; merge deploys Vercel production.
+- 30 Dec 2026: Sync AGENTS.md hard-limit block and merge/deploy rules with approved-plan wording. Docs and agent rules only; the merge deploys Vercel production.
 
 - 28 Dec 2026: Adopt shared hard-limit rules in AGENTS.md, update merge/deploy authority text, Claude settings worktree deny rules, and context skill. Docs and permissions only; no runtime or production change.
 
